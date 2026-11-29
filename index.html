@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>EsOScmd v1.1 Alpha - Web Terminal</title>
+    <style>
+        body {
+            background-color: #0c0c0c;
+            color: #00ff66;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 30px;
+        }
+        .terminal-box {
+            border: 2px solid #00ff66;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: auto;
+            background-color: #121212;
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+        }
+        h1 {
+            font-size: 1.5rem;
+            border-bottom: 1px dashed #00ff66;
+            padding-bottom: 10px;
+        }
+        p {
+            line-height: 1.6;
+        }
+        .code-block {
+            background: #000;
+            padding: 15px;
+            border-left: 4px solid #00ff66;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal-box">
+        <h1>EsOScmd & iamnotavirus Ekosistemi</h1>
+        <p>Hoş geldiniz! Bu platform, EsOS ve eğlenceli otomasyon betiklerinin toplandığı açık kaynaklı bir stüdyo vitrinidir.</p>
+        
+        <h3>Örnek Betik (iamnotavirus.py):</h3>
+        <div class="code-block">
+            <pre><code>import os
+import time
+
+try:
+    import winsound
+except ImportError:
+    winsound = None
+
+print("You write a '1' at 'Write>' and press to Enter.")
+
+while True:
+    write_place = input("Write>")
+    if write_place == "1":
+        print("CRITICAL ERROR: SYSTEM FAILURE INCOMING >:)")
+        if winsound:
+            try:
+                for _ in range(4):
+                    winsound.Beep(250, 100)
+                    winsound.Beep(900, 80)
+                    winsound.Beep(400, 120)
+            except:
+                pass
+        
+        apps = ["calc", "notepad", "mspaint", "cmd", "powershell", "osk"]
+        for i in range(20):
+            app_to_open = apps[i % len(apps)]
+            os.system(f"start {app_to_open}")
+            time.sleep(0.04)
+        break
+    else:
+        print("You must just write a 1!")</code></pre>
+        </div>
+        <p style="margin-top: 20px; color: #888;">© M EseS™ - Tüm hakları saklıdır, tamamen eğlence amaçlıdır.</p>
+    </div>
+</body>
+</html>
